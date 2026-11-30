@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spice Route · Chat to order</title>
+  <meta name="description" content="Browse 25 dishes, chat with a food assistant, apply coupons and follow a five-stage demo order tracker." />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-view="chat">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🍛</div>
+        <div class="brand-copy">
+          <strong>Spice Route</strong>
+          <span>Chat · Order · Enjoy</span>
+        </div>
+      </div>
+
+      <nav class="topnav" aria-label="Main sections">
+        <button type="button" data-view="chat" class="active">Chat</button>
+        <button type="button" data-view="menu">Menu</button>
+        <button type="button" data-view="orders">Orders</button>
+      </nav>
+
+      <div class="top-actions">
+        <span class="kitchen-pill"><span class="pulse" aria-hidden="true"></span> Kitchen open</span>
+        <button id="cart-toggle" class="cart-toggle" type="button">
+          <span aria-hidden="true">🛒</span> Cart
+          <span class="badge" data-cart-count>0</span>
+        </button>
+        <button id="reset-chat" class="ghost-btn" type="button">New chat</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">FRESH FROM THE KITCHEN</p>
+        <h1>Your next great meal is <em>one message away.</em></h1>
+        <p class="hero-sub">Ask the assistant for biryani, browse all 25 dishes, or build a cart by tapping your favourites. Coupons, checkout and five-stage tracking are all live in this demo.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" type="button" data-view="menu">Explore the menu</button>
+          <button class="light-btn" type="button" data-suggest="Show biryani">Show me biryani</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>25</strong><span>dishes</span></div>
+          <div><strong>5</strong><span>tracking stages</span></div>
+          <div><strong>3</strong><span>coupons</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="plate">
+          <div class="plate-inner">🍲</div>
+          <span class="float-chip chip-one">🌱 Veg options</span>
+          <span class="float-chip chip-two">★ 4.8 top rated</span>
+          <span class="float-chip chip-three">⏱ 10–35 min</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="panel chat-panel" aria-label="Chat with the ordering assistant">
+        <header class="panel-head">
+          <div class="assistant-id">
+            <div class="avatar bot-avatar" aria-hidden="true">🤖</div>
+            <div>
+              <h2>Order Bot</h2>
+              <p class="bot-state"><span class="dot" aria-hidden="true"></span> Online · replies instantly</p>
+            </div>
+          </div>
+          <span class="panel-tag">Rule-based · Java 21</span>
+        </header>
+
+        <div id="messages" class="messages" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+        <div id="suggestions" class="suggestions" aria-label="Quick replies"></div>
+
+        <form id="chat-form" class="composer" autocomplete="off">
+          <input id="chat-input" class="chat-input" type="text"
+                 placeholder="Try “add 2 chicken biryanis”…" aria-label="Message" />
+          <button class="send-btn" type="submit" aria-label="Send message">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.1"
+                    stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <section class="panel catalog-panel" aria-label="Menu and order history">
+        <header class="catalog-head">
+          <div class="tabs" role="tablist">
+            <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="menu">Menu</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="orders">Orders</button>
+          </div>
+          <p id="catalog-subtitle" class="catalog-subtitle">25 dishes · filter, search and add</p>
+        </header>
+
+        <div id="menu-view" class="tab-panel active" role="tabpanel" aria-label="Menu">
+          <div class="filters">
+            <label class="search-field">
+              <span aria-hidden="true">⌕</span>
+              <input id="menu-search" type="search" placeholder="Search dishes…" aria-label="Search dishes" />
+            </label>
+            <label class="veg-field">
+              <input id="veg-only" type="checkbox" />
+              <span>Veg only</span>
+            </label>
+            <label class="sort-field">
+              <span class="sr-only">Sort dishes</span>
+              <select id="sort-select" aria-label="Sort dishes">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="rating">Top rated</option>
+              </select>
+            </label>
+          </div>
+          <div id="category-filters" class="category-filters" aria-label="Categories"></div>
+          <div id="menu-grid" class="menu-grid"></div>
+        </div>
+
+        <div id="orders-view" class="tab-panel" role="tabpanel" aria-label="Order history">
+          <div class="orders-intro">
+            <div>
+              <h3>Your order history</h3>
+              <p>Orders are saved to JSON and survive a server restart.</p>
+            </div>
+            <button id="refresh-orders" class="ghost-btn" type="button">Refresh</button>
+          </div>
+          <div id="orders-list" class="orders-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Java 21 · HttpServer · JSON persistence</span>
+      <span>HTML · CSS · Vanilla JavaScript</span>
+      <span>Tracking shown is a simulation, not live GPS.</span>
+    </footer>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Quick navigation">
+    <button type="button" data-view="chat" class="active">Chat</button>
+    <button type="button" data-view="menu">Menu</button>
+    <button type="button" data-view="orders">Orders</button>
+    <button type="button" data-open-cart>Cart <span class="badge" data-cart-count>0</span></button>
+  </nav>
+
+  <div id="cart-overlay" class="overlay hidden" data-close-cart></div>
+  <aside id="cart-drawer" class="drawer cart-drawer" aria-hidden="true" aria-label="Your cart">
+    <header class="drawer-head">
+      <div>
+        <p class="eyebrow">YOUR BASKET</p>
+        <h2>Cart <span class="badge" data-cart-count>0</span></h2>
+      </div>
+      <button id="close-cart" class="icon-btn large" type="button" aria-label="Close cart">✕</button>
+    </header>
+    <div id="cart-lines" class="cart-lines"></div>
+    <div id="cart-footer" class="cart-footer"></div>
+  </aside>
+
+  <div id="detail-overlay" class="overlay hidden" data-close-detail></div>
+  <div id="detail-modal" class="modal" role="dialog" aria-modal="true" aria-label="Dish details">
+    <button class="icon-btn modal-close" type="button" data-close-detail aria-label="Close">✕</button>
+    <div id="detail-content" class="detail-content"></div>
+  </div>
+
+  <div id="checkout-overlay" class="overlay hidden" data-close-checkout></div>
+  <div id="checkout-modal" class="modal checkout-modal" role="dialog" aria-modal="true" aria-label="Checkout">
+    <button class="icon-btn modal-close" type="button" data-close-checkout aria-label="Close">✕</button>
+    <div class="modal-heading">
+      <p class="eyebrow">ALMOST THERE</p>
+      <h2>Checkout</h2>
+      <p>No payment is collected — this is a college demo order.</p>
+    </div>
+    <form id="checkout-form" class="checkout-form" autocomplete="on">
+      <label>Name<input id="checkout-name" name="name" type="text" required placeholder="Your name" /></label>
+      <label>Phone<input id="checkout-phone" name="phone" type="tel" required placeholder="10-digit mobile number" /></label>
+      <label class="full">Delivery address
+        <input id="checkout-address" name="address" type="text" required placeholder="House no., street, city" />
+      </label>
+      <label>Coupon code (optional)
+        <input id="checkout-coupon" name="coupon" type="text" placeholder="WELCOME10" />
+      </label>
+      <button id="checkout-submit" class="primary-btn wide" type="submit">Place order</button>
+      <p class="fine-print">Coupons: WELCOME10 · STUDENT15 · FEAST20</p>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
